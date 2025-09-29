@@ -47,3 +47,5 @@ source .venv/bin/activate   # On Windows: .venv\Scripts\activate
 
 # Install requirements
 pip install -r requirements.txt
+
+python Cyber-tool.py
