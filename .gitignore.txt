@@ -1,0 +1,6 @@
+.venv/
+pycache/
+config.json
+logs/
+*.log
+.env

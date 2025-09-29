@@ -1,0 +1,11 @@
+{
+  "test_mode": true,
+  "allowlist": [
+    "127.0.0.1",
+    "localhost"
+  ],
+  "logging": {
+    "enabled": true,
+    "dir": "logs"
+  }
+}
