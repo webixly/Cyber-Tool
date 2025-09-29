@@ -17,7 +17,9 @@
 **Webixly Cyber Tool** is a Python-based framework offering **safe cybersecurity utilities** for:  
 - Red-team practice in controlled labs  
 - CTF (Capture The Flag) challenges  
-- Educational training on ethical hacking fundamentals  
+- Educational training on ethical hacking fundamentals
+- DDOS
+- Scaner venurabiltys 
 
 All active features enforce `--test-mode` and require an explicit allowlist to prevent unauthorized use.  
 
