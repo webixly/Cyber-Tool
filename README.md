@@ -5,6 +5,10 @@
 ![Stars](https://img.shields.io/github/stars/webixly/my-cyber-tool?style=social)
 ![Forks](https://img.shields.io/github/forks/webixly/my-cyber-tool?style=social)
 ![Issues](https://img.shields.io/github/issues/webixly/my-cyber-tool)
+![License](https://img.shields.io/github/license/webixly/Cyber-Tool)
+![Stars](https://img.shields.io/github/stars/webixly/Cyber-Tool?style=social)
+![Forks](https://img.shields.io/github/forks/webixly/Cyber-Tool?style=social)
+![Issues](https://img.shields.io/github/issues/webixly/Cyber-Tool)
 
 > ⚠️ **Legal & Ethical Notice**  
 > This project is intended **strictly for educational purposes and controlled lab environments**.  
