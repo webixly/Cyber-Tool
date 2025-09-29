@@ -40,7 +40,7 @@ All active features enforce `--test-mode` and require an explicit allowlist to p
 
 ```bash
 # Clone the repository
-git clone https://github.com/webixly/ِِCyber-Tool.git
+git clone https://github.com/webixly/Cyber-Tool.git
 cd Cyber-Tool
 
 # Create virtual environment
