@@ -41,7 +41,7 @@ All active features enforce `--test-mode` and require an explicit allowlist to p
 ```bash
 # Clone the repository
 git clone https://github.com/webixly/ِِCyber-Tool.git
-cd my-cyber-tool
+cd Cyber-Tool
 
 # Create virtual environment
 python3 -m venv .venv
