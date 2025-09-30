@@ -20,7 +20,7 @@
 - Red-team practice in controlled labs  
 - CTF (Capture The Flag) challenges  
 - Educational training on ethical hacking fundamentals
-- DDOS
+- D-D-O-S
 - Scaner venurabiltys 
 
 All active features enforce `--test-mode` and require an explicit allowlist to prevent unauthorized use.  
