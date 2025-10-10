@@ -1,14 +1,14 @@
 # 🛡️ Webixly Cyber Tool
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python\&logoColor=white)
-![License](https://img.shields.io/github/license/webixly/Cyber-Tool)
-![Stars](https://img.shields.io/github/stars/webixly/Cyber-Tool?style=social)
-![Forks](https://img.shields.io/github/forks/webixly/Cyber-Tool?style=social)
-![Issues](https://img.shields.io/github/issues/webixly/Cyber-Tool)
-![Last Commit](https://img.shields.io/github/last-commit/webixly/Cyber-Tool)
-![Release](https://img.shields.io/github/v/release/webixly/Cyber-Tool)
-![Build](https://img.shields.io/github/workflow/status/webixly/Cyber-Tool/CI)
-![Coverage](https://img.shields.io/codecov/c/github/webixly/Cyber-Tool)
+[![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python\&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/github/license/webixly/Cyber-Tool)](https://github.com/webixly/Cyber-Tool/blob/main/LICENSE)
+[![Stars](https://img.shields.io/github/stars/webixly/Cyber-Tool?style=social)](https://github.com/webixly/Cyber-Tool/stargazers)
+[![Forks](https://img.shields.io/github/forks/webixly/Cyber-Tool?style=social)](https://github.com/webixly/Cyber-Tool/network/members)
+[![Issues](https://img.shields.io/github/issues/webixly/Cyber-Tool)](https://github.com/webixly/Cyber-Tool/issues)
+[![Last Commit](https://img.shields.io/github/last-commit/webixly/Cyber-Tool)](https://github.com/webixly/Cyber-Tool/commits/main)
+[![Release](https://img.shields.io/github/v/release/webixly/Cyber-Tool)](https://github.com/webixly/Cyber-Tool/releases)
+[![Build](https://img.shields.io/github/workflow/status/webixly/Cyber-Tool/CI)](https://github.com/webixly/Cyber-Tool/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/codecov/c/github/webixly/Cyber-Tool)](https://codecov.io/gh/webixly/Cyber-Tool)
 
 ---
 
@@ -19,16 +19,16 @@
 
 ---
 
-## 📌 نبذة سريعة — Quick Summary
+## 📌 Quick Summary
 
-**Webixly Cyber Tool** هي أداة تعليمية مبنية على بايثون تهدف إلى توفير مجموعة أدوات آمنة للتعلم والتدريب العملي في مجال الأمن السيبراني داخل بيئات معملية ومؤسسات للتدريب.
-This repository contains non-destructive utilities for learning, CTF practice, and lab-based red-team exercises — all designed to be safe by default.
+**Webixly Cyber Tool** is an educational Python-based tool designed to provide safe utilities for cybersecurity learning and lab-based training.
+This repository contains non-destructive utilities for learning, CTF practice, and red-team exercises — all designed to be safe by default.
 
 ---
 
 ## 🚀 Overview
 
-Webixly Cyber Tool is a Python-based framework offering **educational cybersecurity utilities** for:
+Webixly Cyber Tool offers **educational cybersecurity utilities** for:
 
 * Controlled red-team practice in isolated labs
 * CTF (Capture The Flag) challenges and training
@@ -72,8 +72,9 @@ pip install -r requirements.txt
 > All commands below run the tool in **test / lab mode**. Do **not** use against external systems.
 
 ```bash
-# Example: display help and global options
-python Cyber-tool.py --help
+# Display help and global options
+python CyberTool.py --help
+python CyberTool.py
 
 # Run a safe information-gathering job (requires allowlist config)
 python Cyber-tool.py gather --config config/example-allowlist.yml --test-mode
@@ -101,7 +102,7 @@ Run the included unit & integration tests locally:
 pytest tests/ --maxfail=1 -q
 ```
 
-Tests are written to exercise simulation code and safe parsing logic. They do not perform destructive network actions.
+Tests exercise simulation code and safe parsing logic. They do not perform destructive network actions.
 
 ---
 
