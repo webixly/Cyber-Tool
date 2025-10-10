@@ -1,6 +1,10 @@
 import socket, requests
 import random
 import threading
+from rich.console import Console
+from rich.panel import Panel
+from rich.progress import track
+
 
 import pyautogui, time, os, pyfiglet
 from termcolor import cprint, colored 
@@ -8,7 +12,7 @@ from colorama import Fore, Style, init
 import threading
 
 from queue import Queue
-
+console = Console()
 useragents=["Mozilla/5.0 (Android; Linux armv7l; rv:10.0.1) Gecko/20100101 Firefox/10.0.1 Fennec/10.0.1","Mozilla/5.0 (Android; Linux armv7l; rv:2.0.1) Gecko/20100101 Firefox/4.0.1 Fennec/2.0.1","Mozilla/5.0 (WindowsCE 6.0; rv:2.0.1) Gecko/20100101 Firefox/4.0.1",
 "Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.9.0.3) Gecko/2008092816 Mobile Safari 1.1.3",    
 "Mozilla/5.0 (Linux; U; Android 4.0.3; ko-kr; LG-L160L Build/IML74K) AppleWebkit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
@@ -74,17 +78,31 @@ acceptall=["Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=
 "Accept-Language: en-US,en;q=0.5\r\n"]
 
 while True:
+    console.print(Panel.fit("[bold cyan]Webixly Cyber Tool[/bold cyan]\nby @p4bl0.py", border_style="magenta"))
+
+
+
+
 
     os.system('cls' if os.name == 'nt'else 'clear')
 
     banner = pyfiglet.figlet_format("Cyber Tool ",font='ansi_shadow')
     cprint(banner, "cyan")
+    console.print(Panel.fit("[bold cyan]Webixly Cyber Tool[/bold cyan]\nby @p4bl0.py", border_style="magenta"))
 
-    cprint("   >>> Cyber Security Tool by @p4bl0.py <<<\n","yellow",attrs=["bold"])
+   
     time.sleep(2)
+    def long_task():
 
-    cprint("   >>> Wait please .............<<<\n","red",attrs=["bold"])
-
+        for step in track(range(100), description="[cyan]Loading, please wait...[/cyan]"):
+           
+           time.sleep(0.05)  
+ 
+    console.print("[bold yellow]Starting the tool...[/bold yellow]")
+    long_task()
+    console.print("[bold green]Done! Tool is ready to use.[/bold green]")
+    
+ 
     time.sleep(2)
     menu =[
      "-1) DDOS",
@@ -280,46 +298,102 @@ while True:
         
     if x == "4":
 
-        os.system('cls' if os.name == 'nt'else 'clear')
-        domain = input("enter ur : ")
+        init(autoreset=True)
+        
+        # Clear screen
+        os.system('cls' if os.name == 'nt' else 'clear')
+        
+        # Banner
+        print(Fore.CYAN + Style.BRIGHT + """
+           ╔═══════════════════════════════════════╗
+           ║         🌐 Domain to IP Finder        ║
+           ╚═══════════════════════════════════════╝
+        """)
+        
+        domain = input(Fore.YELLOW + "🔹 Enter domain: " + Style.RESET_ALL)
         
         try:
+            print(Fore.MAGENTA + "\n[⏳] Looking up IP address...\n")
+            time.sleep(1.5)
+            
             ip_address = socket.gethostbyname(domain)
-            print(f"IP   {domain} its: {ip_address}")
+            print(Fore.GREEN + f"✅ IP address of {domain} is: {ip_address}\n")
+            
         except socket.gaierror:
-            print("The IP address for the site could not be found. Please make sure the name is correct.")
-            time.sleep(5)    
+            print(Fore.RED + "❌ The IP address for the site could not be found.")
+            print(Fore.YELLOW + "⚠️ Please make sure the domain name is correct.\n")
+            time.sleep(3) 
     elif x == "5" :
-    
-        
         
     
-        def get_fivem_server_ip(cfx_id):
+        init(autoreset=True)
+        
+        def clear_screen():
+            os.system('cls' if os.name == 'nt' else 'clear')
+        
+        def get_fivem_server_info(cfx_id):
             api_url = f"https://servers-frontend.fivem.net/api/servers/single/{cfx_id}"
         
             try:
-                response = requests.get(api_url)
+                response = requests.get(api_url, timeout=10)
                 if response.status_code == 200:
                     data = response.json()
-                    print(f"🔍 Raw API Response:\n{data}\n")  
         
-                    if "Data" in data and "connectEndPoints" in data["Data"]:
-                        return data["Data"]["connectEndPoints"][0]
+                    server_data = data.get("Data") or data.get("data")
+                    if server_data:
+                        endpoints = server_data.get("connectEndPoints", [])
+                        hostname = server_data.get("hostname", "Unknown")
+                        players = server_data.get("clients", "N/A")
+                        max_players = server_data.get("sv_maxclients", "N/A")
         
-                    return "❌ Server details not found."
+                        if endpoints:
+                            return {
+                                "ip": endpoints[0],
+                                "hostname": hostname,
+                                "players": f"{players}/{max_players}"
+                            }
+                        else:
+                            return {"error": "⚠️ No endpoints found in server data."}
+        
+                    return {"error": "❌ Server details not found in response."}
+        
                 elif response.status_code == 404:
-                    return "❌ Server not found. Check the CFX ID."
+                    return {"error": "❌ Server not found. Check the CFX ID."}
                 else:
-                    return f"⚠️ Unexpected error: {response.status_code}"
+                    return {"error": f"⚠️ Unexpected error: {response.status_code}"}
         
             except requests.exceptions.RequestException as e:
-                return f"❌ Network error: {e}"
+                return {"error": f"❌ Network error: {e}"}
         
         
-        cfx_id = input("Enter CFX ID : ").strip()
-        server_ip = get_fivem_server_ip(cfx_id)
+        if __name__ == "__main__":
+            clear_screen()
+            print(Fore.CYAN + Style.BRIGHT + """
+           ╔═══════════════════════════════════════╗
+           ║       🎮 FiveM Server Info Tool       ║
+           ╚═══════════════════════════════════════╝
+            """)
         
-        print(f"🎯 FiveM Server IP: {server_ip}")
+            cfx_id = input(Fore.YELLOW + "🔹 Enter CFX ID : " + Style.RESET_ALL).strip()
+            print(Fore.MAGENTA + "\n[⏳] Fetching server details...\n")
+            time.sleep(1.5)
+        
+            info = get_fivem_server_info(cfx_id)
+        
+            print(Fore.CYAN + "════════════════════════════════════════")
+            print(Fore.GREEN + "🎯 FiveM Server Info:\n")
+            if "error" in info:
+                print(Fore.RED + info["error"])
+            else:
+                print(Fore.BLUE + f"   🌐 IP & Port : {Fore.WHITE}{info['ip']}")
+                print(Fore.YELLOW + f"   🏷️ Hostname  : {Fore.WHITE}{info['hostname']}")
+                print(Fore.MAGENTA + f"   👥 Players   : {Fore.WHITE}{info['players']}")
+            print(Fore.CYAN + "════════════════════════════════════════\n")
+                
+            
+                
+        
+        
     if    x=="6":
         os.system('cls' if os.name == 'nt'else 'clear')
         time.sleep(1)
