@@ -7,6 +7,8 @@
 ![Issues](https://img.shields.io/github/issues/webixly/Cyber-Tool)
 ![Last Commit](https://img.shields.io/github/last-commit/webixly/Cyber-Tool)
 ![Release](https://img.shields.io/github/v/release/webixly/Cyber-Tool)
+![Build](https://img.shields.io/github/workflow/status/webixly/Cyber-Tool/CI)
+![Coverage](https://img.shields.io/codecov/c/github/webixly/Cyber-Tool)
 
 ---
 
