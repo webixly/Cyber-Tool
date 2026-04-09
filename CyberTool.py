@@ -1,17 +1,14 @@
 import socket, requests
 import random
 import threading
+import pyautogui, time, os, pyfiglet
 from rich.console import Console
 from rich.panel import Panel
 from rich.progress import track
-
-
-import pyautogui, time, os, pyfiglet
 from termcolor import cprint, colored 
 from colorama import Fore, Style, init
-import threading
-
 from queue import Queue
+
 console = Console()
 useragents=["Mozilla/5.0 (Android; Linux armv7l; rv:10.0.1) Gecko/20100101 Firefox/10.0.1 Fennec/10.0.1","Mozilla/5.0 (Android; Linux armv7l; rv:2.0.1) Gecko/20100101 Firefox/4.0.1 Fennec/2.0.1","Mozilla/5.0 (WindowsCE 6.0; rv:2.0.1) Gecko/20100101 Firefox/4.0.1",
 "Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.9.0.3) Gecko/2008092816 Mobile Safari 1.1.3",    
