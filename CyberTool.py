@@ -7,6 +7,7 @@ from rich.panel import Panel
 from rich.progress import track
 from termcolor import cprint, colored 
 from colorama import Fore, Style, init
+
 from queue import Queue
 
 console = Console()
