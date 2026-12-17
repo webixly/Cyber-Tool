@@ -18,7 +18,8 @@ def setup_logging(logdir=LOGDIR):
     logging.basicConfig(filename=f"{logdir}/run.log", level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
 def safe_action(target):
-     DNS lookup, API info)
+    # Placeholder for a safe lab action (e.g. DNS lookup, public API info).
+    # See cyber_tool.py for the full set of allowlist-gated utilities.
     logging.info(f"Running safe action on {target}")
     print(f"[safe] simulated action on {target}")
 
